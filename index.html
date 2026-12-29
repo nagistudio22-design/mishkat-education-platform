@@ -13,35 +13,50 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="المشكاة">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Tajawal:wght@400;700;800;900&family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700;800&family=Rubik:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#eaffdf,#fff8e6);color:#17300f}
-header{margin:14px;padding:22px;border-radius:28px;color:#fff;background:radial-gradient(circle at 85% 0,#7dff3a55,transparent 45%),linear-gradient(135deg,#36c805,#1f8a00 65%,#146300);box-shadow:0 10px 0 #0f4d00,0 20px 35px #0003;border:2px solid #ffd84d}
-h1{margin:0;font-size:34px}.sub{opacity:.95;margin-top:6px;font-size:17px}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}.stat{background:#ffffff26;border:1px solid #ffffff55;border-radius:18px;padding:12px;text-align:center;box-shadow:inset 0 2px 0 #fff8,0 5px 0 #0003}.stat b{display:block;font-size:24px}
-nav{display:flex;flex-wrap:wrap;gap:10px;padding:4px 14px}button,.btn{font:inherit;font-weight:800;border:2px solid #146300;background:linear-gradient(#fff,#eaffdf);color:#146300;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 6px 0 #146300,0 10px 16px #0002;transition:.12s;text-decoration:none;display:inline-block}
-button:active,.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #146300}
-button.on{background:linear-gradient(#ffe873,#ffc400);color:#4a3200;border-color:#8a6500;box-shadow:0 6px 0 #8a6500}
-main{padding:16px 14px 90px;max-width:980px;margin:auto}.panel{display:none;background:#ffffffee;border:2px solid #b7e59a;border-radius:26px;padding:20px;box-shadow:0 8px 0 #9bd67c,0 18px 30px #0001}.panel.on{display:block}
-h2{margin-top:0;color:#146300}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#f7fff2;border:2px solid #cdeedd;border-radius:20px;padding:16px;box-shadow:0 6px 0 #b7e59a}
-input,select,textarea{width:100%;font:inherit;padding:12px;border:2px solid #9bd67c;border-radius:14px;margin:6px 0 12px;background:#fff}label{font-weight:800}
-.gold{background:linear-gradient(#ffe873,#ffc400);border-color:#8a6500;color:#4a3200;box-shadow:0 6px 0 #8a6500}
+:root{--primary:#36c805;--dark:#1f8a00;--deep:#146300;--shadow:#0f4d00;--light:#eaffdf;--soft:#f7fff2;--border:#b7e59a;--gold:#ffc400;--gold2:#ffe873;--font:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font);background:linear-gradient(180deg,var(--light),#fff8e6);color:#17300f}
+header{margin:14px;padding:20px;border-radius:28px;color:#fff;background:radial-gradient(circle at 85% 0,#ffffff33,transparent 45%),linear-gradient(135deg,var(--primary),var(--dark) 65%,var(--deep));box-shadow:0 10px 0 var(--shadow),0 20px 35px #0003;border:2px solid #ffd84d}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;font-size:30px;border:2px solid #ffffff88;border-radius:18px;background:#ffffff22;box-shadow:inset 0 2px 0 #fff8,0 5px 0 #0003}
+h1{margin:0;font-size:32px;line-height:1.2}.sub{opacity:.95;margin-top:4px;font-size:16px;font-weight:700}
+.headbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.headbtns button{background:#00000033;color:#fff;border-color:#ffffff88;box-shadow:0 6px 0 #0006}
+.headbtns button.on{background:linear-gradient(var(--gold2),var(--gold));color:#4a3200;border-color:#8a6500;box-shadow:0 6px 0 #8a6500}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}.stat{background:#00000033;border:1px solid #ffffff44;border-radius:18px;padding:12px 6px;text-align:center;box-shadow:inset 0 2px 0 #fff5,0 5px 0 #0003;font-weight:700;font-size:14px}.stat b{display:block;font-size:24px;color:var(--gold2)}
+nav{display:flex;flex-wrap:wrap;gap:10px;padding:4px 14px}button,.btn{font:inherit;font-weight:800;border:2px solid var(--deep);background:linear-gradient(#fff,var(--light));color:var(--deep);border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 6px 0 var(--deep),0 10px 16px #0002;transition:.12s;text-decoration:none;display:inline-block}
+button:active,.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--deep)}
+button.on{background:linear-gradient(var(--primary),var(--dark));color:#fff;border-color:var(--deep);box-shadow:0 6px 0 var(--shadow)}
+main{padding:16px 14px 90px;max-width:980px;margin:auto}.panel{background:#ffffffee;border:2px solid var(--border);border-radius:26px;padding:20px;box-shadow:0 8px 0 var(--border),0 18px 30px #0001}
+h2{margin-top:0;color:var(--deep)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--soft);border:2px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 6px 0 var(--border)}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:2px solid var(--border);border-radius:14px;margin:6px 0 12px;background:#fff}label{font-weight:800}
+.gold{background:linear-gradient(var(--gold2),var(--gold));border-color:#8a6500;color:#4a3200;box-shadow:0 6px 0 #8a6500}
 #install{display:none;margin:0 14px}.note{background:#fff8d6;border:2px solid #ffd84d;border-radius:18px;padding:14px}
-footer{text-align:center;padding:20px;color:#38651f;font-weight:700}
-@media(max-width:640px){.stats{grid-template-columns:repeat(3,1fr)}h1{font-size:28px}}
+footer{text-align:center;padding:20px;color:var(--deep);font-weight:700}
+#picker{display:none;margin:0 14px 12px;background:#ffffffee;border:2px solid var(--border);border-radius:24px;padding:16px;box-shadow:0 8px 0 var(--border)}
+#picker.on{display:block}.swatches{display:flex;flex-wrap:wrap;gap:10px}.swatch{display:flex;align-items:center;gap:8px}.dot{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px #0004}
+.subtabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+body.student .teacher-only{display:none}
+@media(max-width:640px){.stats{grid-template-columns:repeat(5,1fr);gap:6px}.stat{font-size:11px;padding:10px 2px}.stat b{font-size:19px}h1{font-size:27px}.sub{font-size:14px}nav button{padding:9px 13px;font-size:14px}}
 </style>
 </head>
 <body>
 <header>
-<h1>المشكاة</h1>
-<div class="sub">منصة اللغة العربية • الأستاذ ناجي البسيوني</div>
+<div class="brand"><div class="logo">🎓</div><div><h1>المشكاة</h1><div class="sub">منصة اللغة العربية • الأستاذ ناجي البسيوني</div></div></div>
+<div class="headbtns">
+<button id="pickerBtn" onclick="togglePicker()">🎨 اللون والخط</button>
+<button id="teacherBtn" class="on" onclick="setMode('teacher')">وضع المعلم</button>
+<button id="studentBtn" onclick="setMode('student')">وضع الطالب</button>
+</div>
 <div class="stats">
 <div class="stat"><b id="sStudents">0</b>طالب</div>
 <div class="stat"><b id="sGroups">1</b>فصل</div>
-<div class="stat"><b id="sMaterials">2</b>محتوى</div>
-<div class="stat"><b id="sAssignments">0</b>واجب</div>
+<div class="stat"><b id="sSubmissions">0</b>تسليم واجب</div>
+<div class="stat"><b id="sPending">0</b>مستني تصحيح</div>
 <div class="stat"><b id="sAvg">—</b>متوسط المستوى</div>
 </div>
 </header>
+<section id="picker"><h2>اللون والخط</h2><h3>اللون</h3><div class="swatches" id="themeBtns"></div><h3>الخط</h3><div class="swatches" id="fontBtns"></div></section>
 <button id="install" class="gold">تثبيت المنصة على الشاشة الرئيسية</button>
 <nav id="nav"></nav>
 <main id="main"></main>
@@ -55,12 +70,13 @@ materials:[{id:1,group:'أولى ثانوي',type:'درس',title:'كان وأخ�
 assignments:[],lessons:[],notifications:[{id:1,text:'أهلًا بكم في منصة المشكاة التعليمية'}],payments:[],scores:[]};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tabs=[['home','الرئيسية'],['groups','الفصول والطلاب'],['materials','المحتوى'],['assignments','الواجبات والامتحانات'],['lessons','الجدول والحصة المباشرة'],['bank','بنك الأسئلة'],['points','النقاط والأوائل'],['board','السبورة'],['library','المكتبة والألعاب والمذاكرة'],['payments','المدفوعات وملف الطالب'],['reports','التقارير والمتابعة'],['contact','التواصل والتنبيهات']];
-const nav=document.getElementById('nav'),main=document.getElementById('main');
-tabs.forEach(([id,label],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i?'':'on';b.onclick=()=>show(id,b);nav.appendChild(b)});
-function stats(){sStudents.textContent=db.students.length;sGroups.textContent=db.groups.length;sMaterials.textContent=db.materials.length;sAssignments.textContent=db.assignments.length;sAvg.textContent=db.scores.length?Math.round(db.scores.reduce((a,x)=>a+x.pct,0)/db.scores.length)+'%':'—'}
+const tabs=[['home','🏠 الرئيسية'],['lessons','📅 الجدول والحصة المباشرة'],['groups','👥 الفصول والطلاب'],['materials','📖 المحتوى'],['assignments','📝 الواجبات والامتحانات'],['bank','🗄️ بنك الأسئلة'],['points','🏆 النقاط والأوائل'],['board','✏️ السبورة'],['library','🎮 المكتبة والألعاب والمذاكرة'],['payments','💳 المدفوعات وملف الطالب'],['reports','📊 التقارير والمتابعة'],['contact','🔔 التواصل والتنبيهات']];
+let libTab='i3rab';const nav=document.getElementById('nav'),main=document.getElementById('main');
+tabs.forEach(([id,label],i)=>{let b=document.createElement('button');b.textContent=label;b.dataset.id=id;b.className=i?'':'on';b.onclick=()=>show(id,b);nav.appendChild(b)});
+function stats(){sStudents.textContent=db.students.length;sGroups.textContent=db.groups.length;sSubmissions.textContent=db.scores.length;sPending.textContent=0;sAvg.textContent=db.scores.length?Math.round(db.scores.reduce((a,x)=>a+x.pct,0)/db.scores.length)+'%':'—'}
 function list(items,fn){return items.length?'<div class="grid">'+items.map(fn).join('')+'</div>':'<p class="note">لسه مفيش حاجة هنا.</p>'}
-function show(id,btn){[...nav.children].forEach(x=>x.classList.remove('on'));btn.classList.add('on');stats();
+function showById(id){show(id,nav.querySelector('[data-id="'+id+'"]'))}
+function show(id,btn){btn=btn||nav.querySelector('[data-id="'+id+'"]');[...nav.children].forEach(x=>x.classList.remove('on'));btn.classList.add('on');stats();
 let h='';
 if(id==='home')h=`<h2>أهلًا بيك في المشكاة</h2><p>أوراق وفيديوهات وتلخيص ودروس وواجبات بتتصحح إلكترونيًا ومتابعة شاملة للمستوى.</p><div class="grid">
 <div class="card"><h3>أولى ثانوي</h3><p>الفصل الأول جاهز، وأسماء الطلاب تضاف بعدين عادي.</p></div>
@@ -68,38 +84,63 @@ if(id==='home')h=`<h2>أهلًا بيك في المشكاة</h2><p>أوراق و
 <div class="card"><h3>مذكرة النصوص الستة</h3><p>نسخة الطالب جاهزة للمراجعة.</p></div></div>
 <p class="note">على آيفون: افتح الرابط في سفاري، دوس مشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».</p>`;
 if(id==='groups')h=`<h2>الفصول والطلاب</h2>${list(db.groups,g=>`<div class="card"><h3>${esc(g.name)}</h3><p>${db.students.filter(s=>s.group===g.name).length} طالب</p></div>`)}
-<h3>إضافة طالب</h3><label>اسم الطالب<input id="stName"></label><label>الفصل<select id="stGroup">${db.groups.map(g=>`<option>${esc(g.name)}</option>`).join('')}</select></label><button class="gold" onclick="addStudent()">إضافة الطالب</button>
+<div class="teacher-only"><h3>إضافة طالب</h3><label>اسم الطالب<input id="stName"></label><label>الفصل<select id="stGroup">${db.groups.map(g=>`<option>${esc(g.name)}</option>`).join('')}</select></label><button class="gold" onclick="addStudent()">إضافة الطالب</button></div>
 <h3>الطلاب</h3>${list(db.students,s=>`<div class="card"><h3>${esc(s.name)}</h3><p>${esc(s.group)} • نقاط: ${s.points||0}</p><button onclick="award(${s.id})">+10 نقاط</button></div>`)}`;
 if(id==='materials')h=`<h2>المحتوى</h2>${list(db.materials,m=>`<div class="card"><h3>${esc(m.title)}</h3><p>${esc(m.type)} • ${esc(m.group)}</p><p>${esc(m.body)}</p>${m.url?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(m.url)}">فتح المحتوى</a>`:''}</div>`)}
-<h3>نشر محتوى</h3><label>العنوان<input id="mTitle"></label><label>النوع<select id="mType"><option>درس</option><option>ورقة</option><option>فيديو</option><option>تلخيص</option></select></label><label>رابط المحتوى<input id="mUrl" placeholder="https://"></label><label>شرح بسيط<textarea id="mBody"></textarea></label><button class="gold" onclick="addMaterial()">نشر</button>`;
+<div class="teacher-only"><h3>نشر محتوى</h3><label>العنوان<input id="mTitle"></label><label>النوع<select id="mType"><option>درس</option><option>ورقة</option><option>فيديو</option><option>تلخيص</option></select></label><label>رابط المحتوى<input id="mUrl" placeholder="https://"></label><label>شرح بسيط<textarea id="mBody"></textarea></label><button class="gold" onclick="addMaterial()">نشر</button></div>`;
 if(id==='assignments')h=`<h2>الواجبات والامتحانات</h2>${list(db.assignments,(a,i)=>`<div class="card"><h3>${esc(a.title)}</h3><p>${esc(a.q)}</p>${a.options.map((o,j)=>`<button onclick="answer(${i},${j})">${esc(o)}</button> `).join('')}</div>`)}
-<h3>إنشاء سؤال اختيار من متعدد</h3><label>عنوان الواجب<input id="aTitle"></label><label>السؤال<textarea id="aQ"></textarea></label>
-<label>الاختيارات، كل اختيار في سطر<textarea id="aOpts"></textarea></label><label>رقم الإجابة الصحيحة<input id="aCorrect" type="number" min="1" value="1"></label><button class="gold" onclick="addAssignment()">إنشاء الواجب</button><p id="grade"></p>`;
+<div class="teacher-only"><h3>إنشاء سؤال اختيار من متعدد</h3><label>عنوان الواجب<input id="aTitle"></label><label>السؤال<textarea id="aQ"></textarea></label>
+<label>الاختيارات، كل اختيار في سطر<textarea id="aOpts"></textarea></label><label>رقم الإجابة الصحيحة<input id="aCorrect" type="number" min="1" value="1"></label><button class="gold" onclick="addAssignment()">إنشاء الواجب</button><p id="grade"></p></div>`;
 if(id==='lessons')h=`<h2>الجدول والحصة المباشرة</h2>${list(db.lessons,l=>`<div class="card"><h3>${esc(l.title)}</h3><p>${esc(l.when)}</p>${l.url?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(l.url)}">دخول الحصة</a>`:''}${l.rec?`<p><a target="_blank" rel="noopener" href="${esc(l.rec)}">مشاهدة تسجيل الحصة</a></p>`:''}</div>`)}
-<h3>إضافة حصة</h3><label>العنوان<input id="lTitle"></label><label>الموعد<input id="lWhen"></label><label>رابط Zoom أو Meet<input id="lUrl" placeholder="https://"></label><label>رابط التسجيل بعد الحصة<input id="lRec" placeholder="https://"></label><button class="gold" onclick="addLesson()">إضافة الحصة</button>`;
+<div class="teacher-only"><h3>إضافة حصة</h3><label>العنوان<input id="lTitle"></label><label>الموعد<input id="lWhen"></label><label>رابط Zoom أو Meet<input id="lUrl" placeholder="https://"></label><label>رابط التسجيل بعد الحصة<input id="lRec" placeholder="https://"></label><button class="gold" onclick="addLesson()">إضافة الحصة</button></div>`;
 if(id==='bank')h=`<h2>بنك الأسئلة</h2><p>أسئلة الواجبات والامتحانات المحفوظة هنا تقدر ترجع لها في أي وقت.</p>${list(db.assignments,a=>`<div class="card"><h3>${esc(a.title)}</h3><p>${esc(a.q)}</p></div>`)}`;
 if(id==='points')h=`<h2>النقاط والأوائل</h2>${list([...db.students].sort((a,b)=>(b.points||0)-(a.points||0)),s=>`<div class="card"><h3>${esc(s.name)}</h3><p>${s.points||0} نقطة • ${esc(s.group)}</p></div>`)}`;
-if(id==='board')h=`<h2>السبورة</h2><canvas id="cv" width="900" height="520" style="width:100%;background:#fff;border:3px solid #146300;border-radius:20px;touch-action:none"></canvas><p><button class="gold" onclick="clearBoard()">مسح السبورة</button></p>`;
-if(id==='library')h=`<h2>المكتبة والألعاب والمذاكرة</h2><div class="grid"><div class="card"><h3>بطاقات مراجعة</h3><p>كان وأخواتها ترفع الاسم وتنصب الخبر.</p></div><div class="card"><h3>لعبة الإعراب</h3><p>اختر إعراب «العلمُ» في: كان العلمُ نافعًا.</p><button onclick="alert('صح، اسم كان مرفوع')">اسم كان مرفوع</button> <button onclick="alert('راجع تاني')">خبر كان منصوب</button></div><div class="card"><h3>خطة مذاكرة</h3><label><input type="checkbox" style="width:auto"> مراجعة درس اليوم</label><br><label><input type="checkbox" style="width:auto"> حل الواجب</label></div></div>`;
+if(id==='board')h=`<h2>السبورة</h2><canvas id="cv" width="900" height="520" style="width:100%;background:#fff;border:3px solid var(--deep);border-radius:20px;touch-action:none"></canvas><p><button class="gold" onclick="clearBoard()">مسح السبورة</button></p>`;
+if(id==='library')h=`<div class="subtabs">
+<button class="${libTab==='library'?'on':''}" onclick="setLib('library')">📚 المكتبة</button>
+<button class="${libTab==='plan'?'on':''}" onclick="setLib('plan')">🎯 خطة المذاكرة</button>
+<button class="${libTab==='cards'?'on':''}" onclick="setLib('cards')">🃏 بطاقات مراجعة سريعة</button>
+<button class="${libTab==='i3rab'?'on':''}" onclick="setLib('i3rab')">🎮 إعراب تفاعلي وألعاب</button></div>`+
+(libTab==='library'?`<h2>المكتبة</h2><div class="grid">${db.materials.map(m=>`<div class="card"><h3>${esc(m.title)}</h3><p>${esc(m.type)} • ${esc(m.group)}</p><p>${esc(m.body)}</p></div>`).join('')}</div>`:'')+
+(libTab==='plan'?`<h2>خطة المذاكرة</h2><div class="card"><label><input type="checkbox" style="width:auto"> مراجعة درس اليوم</label><br><label><input type="checkbox" style="width:auto"> حل الواجب</label><br><label><input type="checkbox" style="width:auto"> بطاقات مراجعة سريعة</label></div>`:'')+
+(libTab==='cards'?`<h2>بطاقات مراجعة سريعة</h2><div class="grid"><div class="card"><h3>كان وأخواتها</h3><p>ترفع الاسم وتنصب الخبر.</p></div><div class="card"><h3>إن وأخواتها</h3><p>تنصب الاسم وترفع الخبر.</p></div></div>`:'')+
+(libTab==='i3rab'?`<h2>لعبة الإعراب التفاعلي</h2><p>أعرب الكلمة المطلوبة واختر الإجابة الصح، واكسب نقاط على لوحة الأوائل.</p><div class="card"><h3>أعرب كلمة «العلمُ» في الجملة: كان العلمُ نافعًا</h3><button onclick="alert('صح، اسم كان مرفوع وعلامة رفعه الضمة')">اسم كان مرفوع</button> <button onclick="alert('راجع تاني')">خبر كان منصوب</button></div>`:'');
 if(id==='payments')h=`<h2>المدفوعات وملف الطالب</h2>${list(db.payments,p=>`<div class="card"><h3>${esc(p.name)}</h3><p>${esc(p.amount)} جنيه • ${esc(p.month)} • ${esc(p.status)}</p></div>`)}
-<h3>تسجيل دفعة</h3><label>اسم الطالب<input id="pName"></label><label>المبلغ<input id="pAmount" type="number"></label><label>الشهر<input id="pMonth"></label><button class="gold" onclick="addPayment()">تسجيل</button>`;
+<div class="teacher-only"><h3>تسجيل دفعة</h3><label>اسم الطالب<input id="pName"></label><label>المبلغ<input id="pAmount" type="number"></label><label>الشهر<input id="pMonth"></label><button class="gold" onclick="addPayment()">تسجيل</button></div>`;
 if(id==='reports')h=`<h2>التقارير والمتابعة</h2><div class="grid"><div class="card"><h3>عدد الطلاب</h3><p>${db.students.length}</p></div><div class="card"><h3>المحتوى المنشور</h3><p>${db.materials.length}</p></div><div class="card"><h3>نتائج الواجبات</h3><p>${db.scores.length} نتيجة</p></div></div>`;
 if(id==='contact')h=`<h2>التواصل والتنبيهات</h2>${list(db.notifications,n=>`<div class="card"><p>${esc(n.text)}</p></div>`)}
-<h3>تنبيه جديد</h3><label>نص التنبيه<textarea id="nText"></textarea></label><button class="gold" onclick="addNote()">إرسال التنبيه</button>`;
+<div class="teacher-only"><h3>تنبيه جديد</h3><label>نص التنبيه<textarea id="nText"></textarea></label><button class="gold" onclick="addNote()">إرسال التنبيه</button></div>`;
 main.innerHTML='<section class="panel on">'+h+'</section>';if(id==='board')initBoard();window.scrollTo({top:0,behavior:'smooth'})}
-function addStudent(){if(!stName.value.trim())return alert('اكتب اسم الطالب');db.students.push({id:Date.now(),name:stName.value.trim(),group:stGroup.value,points:0});save();show('groups',nav.children[1])}
-function award(id){let s=db.students.find(x=>x.id===id);s.points=(s.points||0)+10;save();show('groups',nav.children[1])}
-function addMaterial(){if(!mTitle.value.trim())return alert('اكتب العنوان');db.materials.unshift({id:Date.now(),group:'أولى ثانوي',type:mType.value,title:mTitle.value.trim(),body:mBody.value.trim(),url:mUrl.value.trim()});save();show('materials',nav.children[2])}
-function addAssignment(){let options=aOpts.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!aTitle.value.trim()||options.length<2)return alert('اكتب العنوان واختيارين على الأقل');db.assignments.unshift({id:Date.now(),title:aTitle.value.trim(),q:aQ.value.trim(),options,correct:Math.max(0,(+aCorrect.value||1)-1)});save();show('assignments',nav.children[3])}
+function setLib(t){libTab=t;showById('library')}
+function addStudent(){if(!stName.value.trim())return alert('اكتب اسم الطالب');db.students.push({id:Date.now(),name:stName.value.trim(),group:stGroup.value,points:0});save();showById('groups')}
+function award(id){let s=db.students.find(x=>x.id===id);s.points=(s.points||0)+10;save();showById('groups')}
+function addMaterial(){if(!mTitle.value.trim())return alert('اكتب العنوان');db.materials.unshift({id:Date.now(),group:'أولى ثانوي',type:mType.value,title:mTitle.value.trim(),body:mBody.value.trim(),url:mUrl.value.trim()});save();showById('materials')}
+function addAssignment(){let options=aOpts.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!aTitle.value.trim()||options.length<2)return alert('اكتب العنوان واختيارين على الأقل');db.assignments.unshift({id:Date.now(),title:aTitle.value.trim(),q:aQ.value.trim(),options,correct:Math.max(0,(+aCorrect.value||1)-1)});save();showById('assignments')}
 function answer(i,j){let a=db.assignments[i],ok=j===a.correct;db.scores.push({pct:ok?100:0,at:Date.now()});save();grade.textContent=ok?'إجابة صحيحة، أحسنت':'إجابة غير صحيحة، راجع الدرس وحاول تاني';stats()}
-function addLesson(){if(!lTitle.value.trim())return alert('اكتب عنوان الحصة');db.lessons.unshift({id:Date.now(),title:lTitle.value.trim(),when:lWhen.value.trim(),url:lUrl.value.trim(),rec:lRec.value.trim()});db.notifications.unshift({id:Date.now(),text:'حصة جديدة: '+lTitle.value.trim()});save();show('lessons',nav.children[4])}
-function addPayment(){if(!pName.value.trim())return alert('اكتب اسم الطالب');db.payments.unshift({id:Date.now(),name:pName.value.trim(),amount:pAmount.value,month:pMonth.value,status:'مدفوعة'});save();show('payments',nav.children[9])}
-function addNote(){if(!nText.value.trim())return;db.notifications.unshift({id:Date.now(),text:nText.value.trim()});save();show('contact',nav.children[11])}
-function initBoard(){let cv=document.getElementById('cv'),x=cv.getContext('2d');x.lineWidth=5;x.lineCap='round';x.strokeStyle='#146300';let down=false;
+function addLesson(){if(!lTitle.value.trim())return alert('اكتب عنوان الحصة');db.lessons.unshift({id:Date.now(),title:lTitle.value.trim(),when:lWhen.value.trim(),url:lUrl.value.trim(),rec:lRec.value.trim()});db.notifications.unshift({id:Date.now(),text:'حصة جديدة: '+lTitle.value.trim()});save();showById('lessons')}
+function addPayment(){if(!pName.value.trim())return alert('اكتب اسم الطالب');db.payments.unshift({id:Date.now(),name:pName.value.trim(),amount:pAmount.value,month:pMonth.value,status:'مدفوعة'});save();showById('payments')}
+function addNote(){if(!nText.value.trim())return;db.notifications.unshift({id:Date.now(),text:nText.value.trim()});save();showById('contact')}
+function initBoard(){let cv=document.getElementById('cv'),x=cv.getContext('2d');x.lineWidth=5;x.lineCap='round';x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--deep');let down=false;
 const pos=e=>{let r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
 cv.onpointerdown=e=>{down=true;let[a,b]=pos(e);x.beginPath();x.moveTo(a,b)};cv.onpointermove=e=>{if(!down)return;let[a,b]=pos(e);x.lineTo(a,b);x.stroke()};cv.onpointerup=cv.onpointerleave=()=>down=false}
 function clearBoard(){let cv=document.getElementById('cv');cv.getContext('2d').clearRect(0,0,cv.width,cv.height)}
-show('home',nav.children[0]);
+
+const THEMES=[
+['vivid','أخضر زاهي ودهبي','#36c805',{primary:'#36c805',dark:'#1f8a00',deep:'#146300',shadow:'#0f4d00',light:'#eaffdf',soft:'#f7fff2',border:'#b7e59a'}],
+['teal','تركوازي المشكاة','#0e9594',{primary:'#14b8a6',dark:'#0e9594',deep:'#0b6e6d',shadow:'#084f4e',light:'#e0f7f5',soft:'#f2fbfa',border:'#99ddd8'}],
+['violet','بنفسجي ملكي','#7c3aed',{primary:'#8b5cf6',dark:'#7c3aed',deep:'#5b21b6',shadow:'#43198a',light:'#f1eaff',soft:'#faf7ff',border:'#cdb2f5'}],
+['navy','كحلي ودهبي','#1d4ed8',{primary:'#2563eb',dark:'#1d4ed8',deep:'#1e3a8a',shadow:'#152a66',light:'#e3ecff',soft:'#f5f8ff',border:'#a9c2f5'}],
+['emerald','زمردي','#059669',{primary:'#10b981',dark:'#059669',deep:'#065f46',shadow:'#04402f',light:'#dcf7ec',soft:'#f2fbf7',border:'#93dcc0'}],
+['brown','بني ودهبي','#b45309',{primary:'#d97706',dark:'#b45309',deep:'#92400e',shadow:'#6b2d09',light:'#fdf0dc',soft:'#fffaf2',border:'#eac48f'}]];
+const FONTS=[['Cairo','القاهرة'],['Tajawal','تجوال'],['Almarai','المراعي'],['Amiri','أميري'],['Noto Kufi Arabic','كوفي'],['Rubik','روبيك']];
+function applyTheme(id){let t=THEMES.find(x=>x[0]===id)||THEMES[0];for(let k in t[3])document.documentElement.style.setProperty('--'+k,t[3][k]);document.querySelector('meta[name=theme-color]').content=t[3].dark;localStorage.setItem('mishkat-theme',t[0]);[...themeBtns.children].forEach(b=>b.classList.toggle('on',b.dataset.id===t[0]))}
+function applyFont(name){document.documentElement.style.setProperty('--font',"'"+name+"',system-ui,Tahoma,Arial,sans-serif");localStorage.setItem('mishkat-font',name);[...fontBtns.children].forEach(b=>b.classList.toggle('on',b.dataset.id===name))}
+THEMES.forEach(t=>{let b=document.createElement('button');b.className='swatch';b.dataset.id=t[0];b.innerHTML='<span class="dot" style="background:'+t[2]+'"></span>'+t[1];b.onclick=()=>applyTheme(t[0]);themeBtns.appendChild(b)});
+FONTS.forEach(f=>{let b=document.createElement('button');b.dataset.id=f[0];b.textContent=f[1];b.style.fontFamily="'"+f[0]+"'";b.onclick=()=>applyFont(f[0]);fontBtns.appendChild(b)});
+function togglePicker(){picker.classList.toggle('on')}
+function setMode(m){document.body.classList.toggle('student',m==='student');teacherBtn.classList.toggle('on',m==='teacher');studentBtn.classList.toggle('on',m==='student');localStorage.setItem('mishkat-mode',m)}
+applyTheme(localStorage.getItem('mishkat-theme')||'vivid');applyFont(localStorage.getItem('mishkat-font')||'Cairo');setMode(localStorage.getItem('mishkat-mode')||'teacher');
+showById('home');
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.style.display='block'});
 install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;install.style.display='none'}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
