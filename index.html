@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منصة المشكاة التعليمية</title>
+<meta name="description" content="منصة المشكاة التعليمية للغة العربية – الأستاذ ناجي البسيوني">
+<meta name="theme-color" content="#1f8a00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المشكاة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#eaffdf,#fff8e6);color:#17300f}
+header{margin:14px;padding:22px;border-radius:28px;color:#fff;background:radial-gradient(circle at 85% 0,#7dff3a55,transparent 45%),linear-gradient(135deg,#36c805,#1f8a00 65%,#146300);box-shadow:0 10px 0 #0f4d00,0 20px 35px #0003;border:2px solid #ffd84d}
+h1{margin:0;font-size:34px}.sub{opacity:.95;margin-top:6px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}.stat{background:#ffffff26;border:1px solid #ffffff55;border-radius:18px;padding:12px;text-align:center;box-shadow:inset 0 2px 0 #fff8,0 5px 0 #0003}.stat b{display:block;font-size:24px}
+nav{display:flex;flex-wrap:wrap;gap:10px;padding:4px 14px}button,.btn{font:inherit;font-weight:800;border:2px solid #146300;background:linear-gradient(#fff,#eaffdf);color:#146300;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 6px 0 #146300,0 10px 16px #0002;transition:.12s;text-decoration:none;display:inline-block}
+button:active,.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #146300}
+button.on{background:linear-gradient(#ffe873,#ffc400);color:#4a3200;border-color:#8a6500;box-shadow:0 6px 0 #8a6500}
+main{padding:16px 14px 90px;max-width:980px;margin:auto}.panel{display:none;background:#ffffffee;border:2px solid #b7e59a;border-radius:26px;padding:20px;box-shadow:0 8px 0 #9bd67c,0 18px 30px #0001}.panel.on{display:block}
+h2{margin-top:0;color:#146300}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#f7fff2;border:2px solid #cdeedd;border-radius:20px;padding:16px;box-shadow:0 6px 0 #b7e59a}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:2px solid #9bd67c;border-radius:14px;margin:6px 0 12px;background:#fff}label{font-weight:800}
+.gold{background:linear-gradient(#ffe873,#ffc400);border-color:#8a6500;color:#4a3200;box-shadow:0 6px 0 #8a6500}
+#install{display:none;margin:0 14px}.note{background:#fff8d6;border:2px solid #ffd84d;border-radius:18px;padding:14px}
+footer{text-align:center;padding:20px;color:#38651f;font-weight:700}
+@media(max-width:640px){.stats{grid-template-columns:repeat(3,1fr)}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+<h1>المشكاة</h1>
+<div class="sub">منصة اللغة العربية • الأستاذ ناجي البسيوني</div>
+<div class="stats">
+<div class="stat"><b id="sStudents">0</b>طالب</div>
+<div class="stat"><b id="sGroups">1</b>فصل</div>
+<div class="stat"><b id="sMaterials">2</b>محتوى</div>
+<div class="stat"><b id="sAssignments">0</b>واجب</div>
+<div class="stat"><b id="sAvg">—</b>متوسط المستوى</div>
+</div>
+</header>
+<button id="install" class="gold">تثبيت المنصة على الشاشة الرئيسية</button>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>المشكاة • نور يومي.. وكلمة طيبة.. وأثر لا ينقطع</footer>
+<script>
+const KEY='mishkat-education-pwa-v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{
+groups:[{id:1,name:'أولى ثانوي'}],students:[],
+materials:[{id:1,group:'أولى ثانوي',type:'درس',title:'كان وأخواتها',body:'درس كان وأخواتها جاهز للمراجعة.',url:''},
+{id:2,group:'أولى ثانوي',type:'ورقة',title:'مذكرة النصوص الستة',body:'مذكرة النصوص الستة نسخة الطالب جاهزة للمراجعة.',url:''}],
+assignments:[],lessons:[],notifications:[{id:1,text:'أهلًا بكم في منصة المشكاة التعليمية'}],payments:[],scores:[]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs=[['home','الرئيسية'],['groups','الفصول والطلاب'],['materials','المحتوى'],['assignments','الواجبات والامتحانات'],['lessons','الجدول والحصة المباشرة'],['bank','بنك الأسئلة'],['points','النقاط والأوائل'],['board','السبورة'],['library','المكتبة والألعاب والمذاكرة'],['payments','المدفوعات وملف الطالب'],['reports','التقارير والمتابعة'],['contact','التواصل والتنبيهات']];
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+tabs.forEach(([id,label],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i?'':'on';b.onclick=()=>show(id,b);nav.appendChild(b)});
+function stats(){sStudents.textContent=db.students.length;sGroups.textContent=db.groups.length;sMaterials.textContent=db.materials.length;sAssignments.textContent=db.assignments.length;sAvg.textContent=db.scores.length?Math.round(db.scores.reduce((a,x)=>a+x.pct,0)/db.scores.length)+'%':'—'}
+function list(items,fn){return items.length?'<div class="grid">'+items.map(fn).join('')+'</div>':'<p class="note">لسه مفيش حاجة هنا.</p>'}
+function show(id,btn){[...nav.children].forEach(x=>x.classList.remove('on'));btn.classList.add('on');stats();
+let h='';
+if(id==='home')h=`<h2>أهلًا بيك في المشكاة</h2><p>أوراق وفيديوهات وتلخيص ودروس وواجبات بتتصحح إلكترونيًا ومتابعة شاملة للمستوى.</p><div class="grid">
+<div class="card"><h3>أولى ثانوي</h3><p>الفصل الأول جاهز، وأسماء الطلاب تضاف بعدين عادي.</p></div>
+<div class="card"><h3>كان وأخواتها</h3><p>درس جاهز للمراجعة.</p></div>
+<div class="card"><h3>مذكرة النصوص الستة</h3><p>نسخة الطالب جاهزة للمراجعة.</p></div></div>
+<p class="note">على آيفون: افتح الرابط في سفاري، دوس مشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».</p>`;
+if(id==='groups')h=`<h2>الفصول والطلاب</h2>${list(db.groups,g=>`<div class="card"><h3>${esc(g.name)}</h3><p>${db.students.filter(s=>s.group===g.name).length} طالب</p></div>`)}
+<h3>إضافة طالب</h3><label>اسم الطالب<input id="stName"></label><label>الفصل<select id="stGroup">${db.groups.map(g=>`<option>${esc(g.name)}</option>`).join('')}</select></label><button class="gold" onclick="addStudent()">إضافة الطالب</button>
+<h3>الطلاب</h3>${list(db.students,s=>`<div class="card"><h3>${esc(s.name)}</h3><p>${esc(s.group)} • نقاط: ${s.points||0}</p><button onclick="award(${s.id})">+10 نقاط</button></div>`)}`;
+if(id==='materials')h=`<h2>المحتوى</h2>${list(db.materials,m=>`<div class="card"><h3>${esc(m.title)}</h3><p>${esc(m.type)} • ${esc(m.group)}</p><p>${esc(m.body)}</p>${m.url?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(m.url)}">فتح المحتوى</a>`:''}</div>`)}
+<h3>نشر محتوى</h3><label>العنوان<input id="mTitle"></label><label>النوع<select id="mType"><option>درس</option><option>ورقة</option><option>فيديو</option><option>تلخيص</option></select></label><label>رابط المحتوى<input id="mUrl" placeholder="https://"></label><label>شرح بسيط<textarea id="mBody"></textarea></label><button class="gold" onclick="addMaterial()">نشر</button>`;
+if(id==='assignments')h=`<h2>الواجبات والامتحانات</h2>${list(db.assignments,(a,i)=>`<div class="card"><h3>${esc(a.title)}</h3><p>${esc(a.q)}</p>${a.options.map((o,j)=>`<button onclick="answer(${i},${j})">${esc(o)}</button> `).join('')}</div>`)}
+<h3>إنشاء سؤال اختيار من متعدد</h3><label>عنوان الواجب<input id="aTitle"></label><label>السؤال<textarea id="aQ"></textarea></label>
+<label>الاختيارات، كل اختيار في سطر<textarea id="aOpts"></textarea></label><label>رقم الإجابة الصحيحة<input id="aCorrect" type="number" min="1" value="1"></label><button class="gold" onclick="addAssignment()">إنشاء الواجب</button><p id="grade"></p>`;
+if(id==='lessons')h=`<h2>الجدول والحصة المباشرة</h2>${list(db.lessons,l=>`<div class="card"><h3>${esc(l.title)}</h3><p>${esc(l.when)}</p>${l.url?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(l.url)}">دخول الحصة</a>`:''}${l.rec?`<p><a target="_blank" rel="noopener" href="${esc(l.rec)}">مشاهدة تسجيل الحصة</a></p>`:''}</div>`)}
+<h3>إضافة حصة</h3><label>العنوان<input id="lTitle"></label><label>الموعد<input id="lWhen"></label><label>رابط Zoom أو Meet<input id="lUrl" placeholder="https://"></label><label>رابط التسجيل بعد الحصة<input id="lRec" placeholder="https://"></label><button class="gold" onclick="addLesson()">إضافة الحصة</button>`;
+if(id==='bank')h=`<h2>بنك الأسئلة</h2><p>أسئلة الواجبات والامتحانات المحفوظة هنا تقدر ترجع لها في أي وقت.</p>${list(db.assignments,a=>`<div class="card"><h3>${esc(a.title)}</h3><p>${esc(a.q)}</p></div>`)}`;
+if(id==='points')h=`<h2>النقاط والأوائل</h2>${list([...db.students].sort((a,b)=>(b.points||0)-(a.points||0)),s=>`<div class="card"><h3>${esc(s.name)}</h3><p>${s.points||0} نقطة • ${esc(s.group)}</p></div>`)}`;
+if(id==='board')h=`<h2>السبورة</h2><canvas id="cv" width="900" height="520" style="width:100%;background:#fff;border:3px solid #146300;border-radius:20px;touch-action:none"></canvas><p><button class="gold" onclick="clearBoard()">مسح السبورة</button></p>`;
+if(id==='library')h=`<h2>المكتبة والألعاب والمذاكرة</h2><div class="grid"><div class="card"><h3>بطاقات مراجعة</h3><p>كان وأخواتها ترفع الاسم وتنصب الخبر.</p></div><div class="card"><h3>لعبة الإعراب</h3><p>اختر إعراب «العلمُ» في: كان العلمُ نافعًا.</p><button onclick="alert('صح، اسم كان مرفوع')">اسم كان مرفوع</button> <button onclick="alert('راجع تاني')">خبر كان منصوب</button></div><div class="card"><h3>خطة مذاكرة</h3><label><input type="checkbox" style="width:auto"> مراجعة درس اليوم</label><br><label><input type="checkbox" style="width:auto"> حل الواجب</label></div></div>`;
+if(id==='payments')h=`<h2>المدفوعات وملف الطالب</h2>${list(db.payments,p=>`<div class="card"><h3>${esc(p.name)}</h3><p>${esc(p.amount)} جنيه • ${esc(p.month)} • ${esc(p.status)}</p></div>`)}
+<h3>تسجيل دفعة</h3><label>اسم الطالب<input id="pName"></label><label>المبلغ<input id="pAmount" type="number"></label><label>الشهر<input id="pMonth"></label><button class="gold" onclick="addPayment()">تسجيل</button>`;
+if(id==='reports')h=`<h2>التقارير والمتابعة</h2><div class="grid"><div class="card"><h3>عدد الطلاب</h3><p>${db.students.length}</p></div><div class="card"><h3>المحتوى المنشور</h3><p>${db.materials.length}</p></div><div class="card"><h3>نتائج الواجبات</h3><p>${db.scores.length} نتيجة</p></div></div>`;
+if(id==='contact')h=`<h2>التواصل والتنبيهات</h2>${list(db.notifications,n=>`<div class="card"><p>${esc(n.text)}</p></div>`)}
+<h3>تنبيه جديد</h3><label>نص التنبيه<textarea id="nText"></textarea></label><button class="gold" onclick="addNote()">إرسال التنبيه</button>`;
+main.innerHTML='<section class="panel on">'+h+'</section>';if(id==='board')initBoard();window.scrollTo({top:0,behavior:'smooth'})}
+function addStudent(){if(!stName.value.trim())return alert('اكتب اسم الطالب');db.students.push({id:Date.now(),name:stName.value.trim(),group:stGroup.value,points:0});save();show('groups',nav.children[1])}
+function award(id){let s=db.students.find(x=>x.id===id);s.points=(s.points||0)+10;save();show('groups',nav.children[1])}
+function addMaterial(){if(!mTitle.value.trim())return alert('اكتب العنوان');db.materials.unshift({id:Date.now(),group:'أولى ثانوي',type:mType.value,title:mTitle.value.trim(),body:mBody.value.trim(),url:mUrl.value.trim()});save();show('materials',nav.children[2])}
+function addAssignment(){let options=aOpts.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!aTitle.value.trim()||options.length<2)return alert('اكتب العنوان واختيارين على الأقل');db.assignments.unshift({id:Date.now(),title:aTitle.value.trim(),q:aQ.value.trim(),options,correct:Math.max(0,(+aCorrect.value||1)-1)});save();show('assignments',nav.children[3])}
+function answer(i,j){let a=db.assignments[i],ok=j===a.correct;db.scores.push({pct:ok?100:0,at:Date.now()});save();grade.textContent=ok?'إجابة صحيحة، أحسنت':'إجابة غير صحيحة، راجع الدرس وحاول تاني';stats()}
+function addLesson(){if(!lTitle.value.trim())return alert('اكتب عنوان الحصة');db.lessons.unshift({id:Date.now(),title:lTitle.value.trim(),when:lWhen.value.trim(),url:lUrl.value.trim(),rec:lRec.value.trim()});db.notifications.unshift({id:Date.now(),text:'حصة جديدة: '+lTitle.value.trim()});save();show('lessons',nav.children[4])}
+function addPayment(){if(!pName.value.trim())return alert('اكتب اسم الطالب');db.payments.unshift({id:Date.now(),name:pName.value.trim(),amount:pAmount.value,month:pMonth.value,status:'مدفوعة'});save();show('payments',nav.children[9])}
+function addNote(){if(!nText.value.trim())return;db.notifications.unshift({id:Date.now(),text:nText.value.trim()});save();show('contact',nav.children[11])}
+function initBoard(){let cv=document.getElementById('cv'),x=cv.getContext('2d');x.lineWidth=5;x.lineCap='round';x.strokeStyle='#146300';let down=false;
+const pos=e=>{let r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.onpointerdown=e=>{down=true;let[a,b]=pos(e);x.beginPath();x.moveTo(a,b)};cv.onpointermove=e=>{if(!down)return;let[a,b]=pos(e);x.lineTo(a,b);x.stroke()};cv.onpointerup=cv.onpointerleave=()=>down=false}
+function clearBoard(){let cv=document.getElementById('cv');cv.getContext('2d').clearRect(0,0,cv.width,cv.height)}
+show('home',nav.children[0]);
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.style.display='block'});
+install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;install.style.display='none'}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
